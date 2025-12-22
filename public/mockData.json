@@ -1,0 +1,235 @@
+{
+  "version": "2025-12-01",
+  "data": {
+    "mon": {
+      "am": [
+        {
+          "code": "tnhn",
+          "label": "TNHN",
+          "description": "Hoạt động Trải nghiệm, hướng nghiệp"
+        },
+        {
+          "code": "tnhn",
+          "label": "TNHN",
+          "description": "Hoạt động Trải nghiệm, hướng nghiệp"
+        },
+        {
+          "code": "literature",
+          "label": "Văn",
+          "description": null
+        },
+        {
+          "code": "literature",
+          "label": "Văn",
+          "description": null
+        }
+      ],
+      "pm": [
+        {
+          "code": "exercise",
+          "label": "GDTC",
+          "description": "Giáo dục Thể chất"
+        },
+        {
+          "code": "exercise",
+          "label": "GDTC",
+          "description": "Giá dục Thể chất"
+        },
+        {
+          "code": "club",
+          "label": "CLB,HSG",
+          "description": "Hoạt động câu lạc bộ, học sinh giỏi"
+        },
+        {
+          "code": "club",
+          "label": "CLB,HSG",
+          "description": "Hoạt động câu lạc bộ, học sinh giỏi"
+        }
+      ]
+    },
+    "tue": {
+      "am": [
+        {
+          "code": "adv-english",
+          "label": "AVTC",
+          "description": "Anh Văn tăng cường"
+        },
+        {
+          "code": "adv-english",
+          "label": "AVTC",
+          "description": "Anh Văn tăng cường"
+        },
+        {
+          "code": "grp3",
+          "label": "Môn 3 (Ghép)",
+          "description": "Sinh học"
+        },
+        {
+          "code": "grp3",
+          "label": "Môn 3 (Ghép)",
+          "description": "Sinh học"
+        }
+      ],
+      "pm": [
+        {
+          "code": "math",
+          "label": "Toán",
+          "description": null
+        },
+        {
+          "code": "spec-math",
+          "label": "Cđ Toán",
+          "description": "Toán - chuyên đề (toán thực tế)"
+        },
+        {
+          "code": "literature",
+          "label": "Văn",
+          "description": null
+        },
+        {
+          "code": "local",
+          "label": "GDĐP",
+          "description": "Giáo dục địa phương"
+        }
+      ]
+    },
+    "wed": {
+      "am": [
+        {
+          "code": "foreign-english",
+          "label": "AVNN",
+          "description": "Anh Văn do người Nước Ngoài hướng dẫn"
+        },
+        {
+          "code": "foreign-english",
+          "label": "AVNN",
+          "description": "Anh Văn do người Nước Ngoài hướng dẫn"
+        },
+        {
+          "code": "chemic",
+          "label": "Hoá",
+          "description": null
+        },
+        {
+          "code": "chemic",
+          "label": "Hoá",
+          "description": null
+        }
+      ],
+      "pm": [
+        {
+          "code": "english",
+          "label": "Anh",
+          "description": null
+        },
+        {
+          "code": "english",
+          "label": "Anh",
+          "description": null
+        },
+        {
+          "code": "club",
+          "label": "CLB,HSG",
+          "description": "Hoạt động câu lạc bộ, học sinh giỏi"
+        },
+        {
+          "code": "club",
+          "label": "CLB,HSG",
+          "description": "Hoạt động câu lạc bộ, học sinh giỏi"
+        }
+      ]
+    },
+    "thu": {
+      "am": [
+        {
+          "code": "defense",
+          "label": "GDQP",
+          "description": "Giá dục Quốc phòng"
+        },
+        {
+          "code": "history",
+          "label": "Lịch sử",
+          "description": null
+        },
+        {
+          "code": "math",
+          "label": "Toán",
+          "description": null
+        },
+        {
+          "code": "math",
+          "label": "Toán",
+          "description": null
+        }
+      ],
+      "pm": [
+        {
+          "code": "spec-study",
+          "label": "Chuyên đề học tập (Ghép)",
+          "description": "Chuyên đề lý hoặc tin học"
+        },
+        {
+          "code": "spec-study",
+          "label": "Chuyên đề học tập (Ghép)",
+          "description": "Chuyên đề lý hoặc tin học"
+        },
+        {
+          "code": "english",
+          "label": "Anh",
+          "description": null
+        },
+        {
+          "code": "club",
+          "label": "CLB,HSG",
+          "description": "Hoạt động câu lạc bộ, học sinh giỏi"
+        }
+      ]
+    },
+    "fri": {
+      "am": [
+        {
+          "code": "physic",
+          "label": "Vật lý",
+          "description": null
+        },
+        {
+          "code": "physic",
+          "label": "Vật lý",
+          "description": null
+        },
+        {
+          "code": "grp4",
+          "label": "Môn 4 (Ghép)",
+          "description": "Tin học"
+        },
+        {
+          "code": "grp4",
+          "label": "Môn 4 (Ghép)",
+          "description": "Tin học"
+        }
+      ],
+      "pm": [
+        {
+          "code": "club",
+          "label": "CLB,HSG",
+          "description": "Hoạt động câu lạc bộ, học sinh giỏi"
+        },
+        {
+          "code": "club",
+          "label": "CLB,HSG",
+          "description": "Hoạt động câu lạc bộ, học sinh giỏi"
+        },
+        {
+          "code": "club",
+          "label": "CLB,HSG",
+          "description": "Hoạt động câu lạc bộ, học sinh giỏi"
+        },
+        {
+          "code": "club",
+          "label": "CLB,HSG",
+          "description": "Hoạt động câu lạc bộ, học sinh giỏi"
+        }
+      ]
+    }
+  }
+}
