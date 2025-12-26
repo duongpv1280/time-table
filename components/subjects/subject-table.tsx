@@ -13,16 +13,14 @@ import {
   type SortingState,
   type VisibilityState,
 } from "@tanstack/react-table"
-import { ArrowUpDown, ChevronDown, MoreHorizontal } from "lucide-react"
+import { ChevronDown, MoreHorizontal } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -36,143 +34,40 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Subject } from "@/types";
+import { type FetchParams, useFetch } from "@/services/hooks/useFetch"
+import { useState } from "react"
+import { Modal, ModalDialog } from "react-bootstrap"
+import ItemCell from "@/components/item-cell"
 
-type SubjectTableProps = {
-  data: Subject[];
-};
+export function SubjectTable() {
+  const [fetchParams, setFetchParams] = useState<FetchParams<unknown, unknown>>({
+    endpoint: '/api/v1/subjects',
+    method: 'GET',
+    payload: null,
+    queryParams: null,
+  })
+  const { data } = useFetch<Subject[] | Subject>(fetchParams);
+  const [listSubjects, setListSubjects] = useState<Subject[]>([]);
+  const [selectedSubject, setSelectedSubject] = useState<Subject | null>();
+  const [openModal, setOpenModal] = useState<boolean>(false);
 
-const data: Payment[] = [
-  {
-    id: "m5gr84i9",
-    amount: 316,
-    status: "success",
-    email: "ken99@example.com",
-  },
-  {
-    id: "3u1reuv4",
-    amount: 242,
-    status: "success",
-    email: "Abe45@example.com",
-  },
-  {
-    id: "derv1ws0",
-    amount: 837,
-    status: "processing",
-    email: "Monserrat44@example.com",
-  },
-  {
-    id: "5kma53ae",
-    amount: 874,
-    status: "success",
-    email: "Silas22@example.com",
-  },
-  {
-    id: "bhqecj4p",
-    amount: 721,
-    status: "failed",
-    email: "carmella@example.com",
-  },
-]
-
-export type Payment = {
-  id: string
-  amount: number
-  status: "pending" | "processing" | "success" | "failed"
-  email: string
-}
-
-export const columns: ColumnDef<Payment>[] = [
-  {
-    id: "select",
-    header: ({ table }) => (
-      <Checkbox
-        checked={
-          table.getIsAllPageRowsSelected() ||
-          (table.getIsSomePageRowsSelected() && "indeterminate")
+  React.useEffect(() => {
+    if (!data) return;
+    console.log(data);
+    if (fetchParams.method === 'PUT') {
+      const resData = data as Subject;
+      const list: Subject[] = listSubjects.map((s) => {
+        if (s.code === (data as Subject).code) {
+          return resData;
         }
-        onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
-      />
-    ),
-    cell: ({ row }) => (
-      <Checkbox
-        checked={row.getIsSelected()}
-        onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
-      />
-    ),
-    enableSorting: false,
-    enableHiding: false,
-  },
-  {
-    accessorKey: "status",
-    header: "Status",
-    cell: ({ row }) => (
-      <div className="capitalize">{row.getValue("status")}</div>
-    ),
-  },
-  {
-    accessorKey: "email",
-    header: ({ column }) => {
-      return (
-        <Button
-          variant="ghost"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        >
-          Email
-          <ArrowUpDown />
-        </Button>
-      )
-    },
-    cell: ({ row }) => <div className="lowercase">{row.getValue("email")}</div>,
-  },
-  {
-    accessorKey: "amount",
-    header: () => <div className="text-right">Amount</div>,
-    cell: ({ row }) => {
-      const amount = parseFloat(row.getValue("amount"))
+        return s;
+      })
+      setListSubjects(list);
+    } else {
+      setListSubjects(data as Subject[])
+    }
+  }, [data])
 
-      // Format the amount as a dollar amount
-      const formatted = new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-      }).format(amount)
-
-      return <div className="text-right font-medium">{formatted}</div>
-    },
-  },
-  {
-    id: "actions",
-    enableHiding: false,
-    cell: ({ row }) => {
-      const payment = row.original
-
-      return (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="h-8 w-8 p-0">
-              <span className="sr-only">Open menu</span>
-              <MoreHorizontal />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <DropdownMenuItem
-              onClick={() => navigator.clipboard.writeText(payment.id)}
-            >
-              Copy payment ID
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>View customer</DropdownMenuItem>
-            <DropdownMenuItem>View payment details</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      )
-    },
-  },
-]
-
-export function SubjectTable(props: SubjectTableProps) {
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
@@ -181,8 +76,98 @@ export function SubjectTable(props: SubjectTableProps) {
     React.useState<VisibilityState>({})
   const [rowSelection, setRowSelection] = React.useState({})
 
+  const onClickEdit = async () => {
+    if (!selectedSubject) return;
+    setFetchParams({
+      endpoint: `/api/v1/subjects/${selectedSubject.code}`,
+      method: 'PUT',
+      payload: {
+        label: selectedSubject?.label,
+        description: selectedSubject?.description,
+      },
+      queryParams: null,
+    });
+    setSelectedSubject(null);
+  }
+
+  const onSubjectChange = (e: string, field: "label" | "description") => {
+    console.log(e)
+    if (field == "label")
+      setSelectedSubject((prev) => {
+        return {
+          ...prev,
+          label: e,
+        } as Subject
+      })
+    else
+      setSelectedSubject((prev) => {
+        return {
+          ...prev,
+          description: e,
+        } as Subject
+      })
+  }
+
+  const columns: ColumnDef<Subject>[] = [
+    {
+      accessorKey: "code",
+      header: "Mã",
+      cell: ({ row }) => (
+        <div className="lowercase">{row.getValue("code")}</div>
+      ),
+    },
+    {
+      accessorKey: "label",
+      header: "Môn học",
+      cell: ({ row }) => (
+        <div className="text-left font-medium" >{row.original.label || ''}</div>
+      ),
+    },
+    {
+      accessorKey: "description",
+      header: () => <div className="text-center">Mô tả</div>,
+      cell: ({ row }) => (
+        <div className="text-left font-medium" >{row.original.description || ''}</div>
+      ),
+    },
+    {
+      id: "actions",
+      enableHiding: false,
+      cell: ({ row }) => {
+        const subject = row.original
+
+        return (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="h-8 w-8 p-0">
+                <span className="sr-only">Open menu</span>
+                <MoreHorizontal />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem
+                onClick={() => {
+                  setSelectedSubject(subject)
+                  setOpenModal(true)
+                }}
+              >Edit</DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => navigator.clipboard.writeText(subject.code)}
+              >
+                Copy payment ID
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>View customer</DropdownMenuItem>
+              <DropdownMenuItem>View payment details</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )
+      },
+    },
+  ]
+  
   const table = useReactTable({
-    data,
+    data: listSubjects || [],
     columns,
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
@@ -205,9 +190,9 @@ export function SubjectTable(props: SubjectTableProps) {
       <div className="flex items-center py-4">
         <Input
           placeholder="Filter emails..."
-          value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
+          value={(table.getColumn("label")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
-            table.getColumn("email")?.setFilterValue(event.target.value)
+            table.getColumn("label")?.setFilterValue(event.target.value)
           }
           className="max-w-sm"
         />
@@ -312,6 +297,25 @@ export function SubjectTable(props: SubjectTableProps) {
           </Button>
         </div>
       </div>
+      <ModalDialog hidden={!openModal} >
+        <Modal show={openModal} size="sm" centered={true}>
+          <h2 className="w-full">{selectedSubject?.code}</h2>
+          <Input 
+            value={selectedSubject?.label} 
+            onChange={(e) => {
+              e.preventDefault();
+              const newSubject = {...selectedSubject};
+              newSubject.label = e.target.value;
+              setSelectedSubject(newSubject as Subject);
+            }}
+          />
+          <Input value={selectedSubject?.description || ''} />
+          <Button onClick={() => {
+            onClickEdit();
+            setOpenModal(false);
+          }} />
+        </Modal>
+      </ModalDialog>
     </div>
   )
 }

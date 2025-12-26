@@ -5,14 +5,14 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 const BaseApiUrl = process.env.BASE_API_URL || 'http://192.168.1.101:8000';
 
 // Định nghĩa trạng thái fetch chung
-interface FetchState<TResponse> {
+export interface FetchState<TResponse> {
   data: TResponse | null;
   isLoading: boolean;
   error: string | null;
 }
 
 // Định nghĩa các tham số đầu vào cho hàm fetch
-interface FetchParams<TPayload, TQueryParams> {
+export interface FetchParams<TPayload, TQueryParams> {
   endpoint: string;
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
   payload?: TPayload | null; // Dữ liệu gửi đi trong Body (dùng cho POST/PUT)
