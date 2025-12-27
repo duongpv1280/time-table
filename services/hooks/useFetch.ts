@@ -2,7 +2,7 @@
 // services/hooks/useFetch.ts
 import { useState, useEffect, useCallback, useMemo } from 'react';
 
-const BaseApiUrl = process.env.BASE_API_URL || 'http://192.168.1.101:8000';
+const BaseApiUrl = process.env.NEXT_PUBLIC_BASE_API_URL || 'http://192.168.1.101:8000';
 
 // Định nghĩa trạng thái fetch chung
 export interface FetchState<TResponse> {

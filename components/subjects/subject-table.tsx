@@ -36,8 +36,7 @@ import {
 import { Subject } from "@/types";
 import { type FetchParams, useFetch } from "@/services/hooks/useFetch"
 import { useState } from "react"
-import { Modal, ModalDialog } from "react-bootstrap"
-import ItemCell from "@/components/item-cell"
+import { SubjectEditModal } from "@/components/edit-subject-modal"
 
 export function SubjectTable() {
   const [fetchParams, setFetchParams] = useState<FetchParams<unknown, unknown>>({
@@ -76,36 +75,18 @@ export function SubjectTable() {
     React.useState<VisibilityState>({})
   const [rowSelection, setRowSelection] = React.useState({})
 
-  const onClickEdit = async () => {
+  const onClickEdit = async (code: string, { label, description }: { label: string, description: string}) => {
     if (!selectedSubject) return;
     setFetchParams({
-      endpoint: `/api/v1/subjects/${selectedSubject.code}`,
+      endpoint: `/api/v1/subjects/${code}`,
       method: 'PUT',
       payload: {
-        label: selectedSubject?.label,
-        description: selectedSubject?.description,
+        label,
+        description,
       },
       queryParams: null,
     });
     setSelectedSubject(null);
-  }
-
-  const onSubjectChange = (e: string, field: "label" | "description") => {
-    console.log(e)
-    if (field == "label")
-      setSelectedSubject((prev) => {
-        return {
-          ...prev,
-          label: e,
-        } as Subject
-      })
-    else
-      setSelectedSubject((prev) => {
-        return {
-          ...prev,
-          description: e,
-        } as Subject
-      })
   }
 
   const columns: ColumnDef<Subject>[] = [
@@ -297,25 +278,13 @@ export function SubjectTable() {
           </Button>
         </div>
       </div>
-      <ModalDialog hidden={!openModal} >
-        <Modal show={openModal} size="sm" centered={true}>
-          <h2 className="w-full">{selectedSubject?.code}</h2>
-          <Input 
-            value={selectedSubject?.label} 
-            onChange={(e) => {
-              e.preventDefault();
-              const newSubject = {...selectedSubject};
-              newSubject.label = e.target.value;
-              setSelectedSubject(newSubject as Subject);
-            }}
-          />
-          <Input value={selectedSubject?.description || ''} />
-          <Button onClick={() => {
-            onClickEdit();
-            setOpenModal(false);
-          }} />
-        </Modal>
-      </ModalDialog>
+      
+      {selectedSubject && (<SubjectEditModal 
+        isOpen={openModal && selectedSubject != null}
+        onClose={() => setOpenModal(false)}
+        subject={selectedSubject}
+        onConfirm={onClickEdit}
+      />)}
     </div>
   )
 }
