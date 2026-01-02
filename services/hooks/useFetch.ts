@@ -6,6 +6,7 @@ const BaseApiUrl = process.env.NEXT_PUBLIC_BASE_API_URL || 'http://192.168.1.101
 
 // Định nghĩa trạng thái fetch chung
 export interface FetchState<TResponse> {
+  // mutate: (payload: TPayload) => void
   data: TResponse | null;
   isLoading: boolean;
   error: string | null;

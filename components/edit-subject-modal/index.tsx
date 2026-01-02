@@ -26,7 +26,6 @@ export const SubjectEditModal = ({ isOpen, onClose, subject, onConfirm }: Subjec
 
   const handleConfirm = () => {
     if (subject.code) {
-      console.log('label:', label, ', description:', description);
       onConfirm(subject.code, { label, description });
       onClose();
     }
@@ -41,7 +40,7 @@ export const SubjectEditModal = ({ isOpen, onClose, subject, onConfirm }: Subjec
         
         <div className="grid gap-4 py-4">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-sm text-muted-foreground">ID Dòng:</span>
+            <span className="font-semibold text-sm text-muted-foreground">Mã:</span>
             <span className="text-sm">{subject?.code}</span>
           </div>
           

@@ -1,4 +1,4 @@
-import { TimeTableItem, DayOfWeek, PartOfDay } from "@/app/time-table/types";
+import { TimeTableItem, DayOfWeek, PartOfDay } from "@/app/edit-time-table/types";
 
 export const PrefixSlots: TimeTableItem[] = [
   {

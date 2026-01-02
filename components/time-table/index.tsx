@@ -6,7 +6,7 @@ import { SlotData } from "@/types";
 
 export const TimeTable = () => {
   const { data, isLoading, error } = useFetch<SlotData[]>({
-    endpoint: '/api/v1/time-table'
+    endpoint: '/time-table'
   });
 
   if (error) return <div className="text-red-500">Lỗi: {error}</div>;

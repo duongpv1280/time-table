@@ -35,37 +35,41 @@ import {
 } from "@/components/ui/table"
 import { Subject } from "@/types";
 import { type FetchParams, useFetch } from "@/services/hooks/useFetch"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { SubjectEditModal } from "@/components/edit-subject-modal"
+import { useApiRequest } from "@/services/hooks/useApiRequest"
 
 export function SubjectTable() {
-  const [fetchParams, setFetchParams] = useState<FetchParams<unknown, unknown>>({
-    endpoint: '/api/v1/subjects',
-    method: 'GET',
-    payload: null,
-    queryParams: null,
-  })
-  const { data } = useFetch<Subject[] | Subject>(fetchParams);
+  // const [fetchParams] = useState<FetchParams<unknown, unknown>>({
+  //   endpoint: '/subjects',
+  //   method: 'GET',
+  //   payload: null,
+  //   queryParams: null,
+  // })
+  // const { data } = useFetch<Subject[] | Subject>(fetchParams);
   const [listSubjects, setListSubjects] = useState<Subject[]>([]);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>();
   const [openModal, setOpenModal] = useState<boolean>(false);
+  const {
+    execute: executeFetch,
+    isLoading,
+    error,
+  } = useApiRequest<Record<string, unknown> | null, Omit<Subject, "code">, Subject>();
 
-  React.useEffect(() => {
-    if (!data) return;
-    console.log(data);
-    if (fetchParams.method === 'PUT') {
-      const resData = data as Subject;
-      const list: Subject[] = listSubjects.map((s) => {
-        if (s.code === (data as Subject).code) {
-          return resData;
-        }
-        return s;
-      })
-      setListSubjects(list);
-    } else {
-      setListSubjects(data as Subject[])
+  useEffect(() => {
+    const getData = async () => {
+      const data = await executeFetch(
+        'subjects',
+        'GET',
+        null,
+        null,
+      );
+
+      setListSubjects(data as Subject[]);
     }
-  }, [data])
+
+    getData();
+  }, [executeFetch]);
 
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
@@ -77,16 +81,23 @@ export function SubjectTable() {
 
   const onClickEdit = async (code: string, { label, description }: { label: string, description: string}) => {
     if (!selectedSubject) return;
-    setFetchParams({
-      endpoint: `/api/v1/subjects/${code}`,
-      method: 'PUT',
-      payload: {
+
+    const result = await executeFetch(
+      `subjects/${code}`,
+      'PUT',
+      null,
+      {
         label,
         description,
-      },
-      queryParams: null,
+      }
+    );
+    const copyList = listSubjects.map((s) => {
+      if (s.code != selectedSubject.code) return s;
+      return result as Subject;
     });
-    setSelectedSubject(null);
+
+    setListSubjects(copyList);
+    setSelectedSubject(undefined);
   }
 
   const columns: ColumnDef<Subject>[] = [
@@ -121,7 +132,7 @@ export function SubjectTable() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="h-8 w-8 p-0">
-                <span className="sr-only">Open menu</span>
+                <span className="sr-only">Mở menu</span>
                 <MoreHorizontal />
               </Button>
             </DropdownMenuTrigger>
@@ -131,15 +142,12 @@ export function SubjectTable() {
                   setSelectedSubject(subject)
                   setOpenModal(true)
                 }}
-              >Edit</DropdownMenuItem>
+              >Sửa</DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => navigator.clipboard.writeText(subject.code)}
               >
-                Copy payment ID
+                Xoá
               </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem>View customer</DropdownMenuItem>
-              <DropdownMenuItem>View payment details</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         )
@@ -153,7 +161,7 @@ export function SubjectTable() {
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
     getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
+    // getPaginationRowModel: getPaginationRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     onColumnVisibilityChange: setColumnVisibility,

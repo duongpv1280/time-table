@@ -13,7 +13,7 @@ export function useUpdateSubject<Subject>({
   subject,
 }: UpdatePayload) {
   const { data, isLoading, error } = useFetch<Subject>({
-    endpoint: `/api/v1/subjects/${id}`,
+    endpoint: `/subjects/${id}`,
     method: 'PUT',
     payload: subject,
   })
