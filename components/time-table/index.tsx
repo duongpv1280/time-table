@@ -9,7 +9,7 @@ export const TimeTable = () => {
     endpoint: '/time-table'
   });
 
-  if (error) return <div className="text-red-500">Lỗi: {error}</div>;
+  // if (error) return <div className="text-red-500">Lỗi: {error}</div>;
   if (isLoading) return <Skeleton className="w-full h-[600px]" />;
 
   const days = [0, 1, 2, 3, 4, 5, 6];
